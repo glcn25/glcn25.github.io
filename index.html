@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站迁移公告 - GLCN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 60px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        .announcement {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .announcement::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+        }
+
+        .migration-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(15, 23, 42, 0.7);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card.old {
+            border-color: rgba(248, 113, 113, 0.2);
+        }
+
+        .info-card.new {
+            border-color: rgba(74, 222, 128, 0.2);
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .url {
+            font-size: 16px;
+            font-family: 'SF Mono', 'Consolas', monospace;
+            color: #e2e8f0;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .old-url {
+            color: #fca5a5;
+        }
+
+        .new-url {
+            color: #86efac;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .arrow-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #38bdf8;
+        }
+
+        .reason {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .reason h3 {
+            font-size: 20px;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reason ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reason li {
+            padding: 8px 0;
+            color: #cbd5e1;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .reason li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .action-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .action-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .action-button:hover::before {
+            width: 100%;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .update-time {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 8px;
+            padding: 10px 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #94a3b8;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .migration-info {
+                grid-template-columns: 1fr;
+            }
+
+            .arrow-icon {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">G</div>
+            <h1>网站迁移公告</h1>
+            <p class="subtitle">我们已搬迁至新的地址</p>
+        </div>
+
+        <div class="update-time">
+            更新时间：2025年12月
+        </div>
+
+        <div class="announcement">
+            <p style="font-size: 18px; color: #e2e8f0; text-align: center; margin-bottom: 20px;">
+                为了更好地服务用户，我们的网站已正式迁移至新地址
+            </p>
+            
+            <div class="migration-info">
+                <div class="info-card old">
+                    <div class="card-title">旧地址</div>
+                    <div class="url old-url">glcn25.github.io</div>
+                </div>
+                
+                <div class="arrow-icon">→</div>
+                
+                <div class="info-card new">
+                    <div class="card-title">新地址</div>
+                    <div class="url new-url">glcn26.github.io</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reason">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+                迁移原因
+            </h3>
+            <ul>
+                <li>升级网站架构，提供更稳定的服务</li>
+                <li>优化访问速度，改善用户体验</li>
+                <li>整合最新技术，支持更多功能</li>
+                <li>为未来发展奠定更好基础</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <p style="color: #cbd5e1; margin-bottom: 20px;">
+                请更新您的书签，访问我们的新网站
+            </p>
+            <a href="https://glcn26.github.io" class="action-button" target="_blank">
+                访问新网站
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>感谢您一直以来的支持与关注</p>
+            <p style="margin-top: 10px; font-size: 13px;">
+                如有任何问题，请通过 QQ联系我们
+            </p>
+        </div>
+    </div>
+</body>
+</html>
